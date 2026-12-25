@@ -823,4 +823,22 @@ E.def=['Boshlangʻich holat','Starting position','Начальная позиц�
 el('button','t_def',tools,()=>{B.fill(-1);zone.forEach((z,q)=>z.forEach(i=>B[i]=q));last=[];marks=[];hint=[];log=[];dest=new Map;moves=[0,0];turn=0;winner=null;sel=pickd=null;tool='mo';past.clear();ui()}).type='button';
 ui();
 </script>
+<style>#stage #rank{position:absolute;left:62px;right:62px;top:8px;width:max-content;max-width:calc(100% - 124px);height:46px;margin:0 auto;z-index:2;display:flex;align-items:center;gap:6px;min-height:40px;padding:4px 10px;font-size:14px}#stage #rank[hidden]{display:none}
+#rank b{width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--on);line-height:20px;font-size:13px}.srow.now{color:var(--accent);font-weight:800}
+#tools #t_def{grid-column:auto;width:auto;justify-self:center;align-self:center}</style><script>/* course: name, rank badge on the board, full data behind "?" */
+I.cup='M7 4h10v5a5 5 0 0 1-10 0zM7 6H4q0 5 4 5M17 6h3q0 5-4 5M12 14v4M8 20h8';
+const RK=[[0,['Yangi boshlovchi','Novice','Новичок']],[6,['Havaskor','Amateur','Любитель']],[12,['Tajribali','Skilled','Опытный']],[18,['Usta','Expert','Знаток']],[24,['Mohir usta','Master','Мастер']],[30,['Grossmeyster','Grandmaster','Гроссмейстер']]];
+const stars=()=>LV.reduce((a,_,i)=>a+(stv[i]||0),0),rank=()=>RK.reduce((r,[need],i)=>stars()>=need?i:r,0),course=()=>L3(['Kurs','Course','Курс'])+` (lvl ${lv+1})`;
+result=()=>{const s=stars(),r=rank(),next=RK[r+1];
+const els=[line('p','grade',L3(RK[r][1])),line('p','',`★ ${s} / 30`),line('p','',next?L3([`Keyingi daraja: ${next[1][0]}. Yana ${next[0]-s} ★ kerak.`,`Next rank: ${next[1][1]}. ${next[0]-s} ★ to go.`,`Следующее звание: ${next[1][2]}. Ещё ${next[0]-s} ★.`]):L3(['Eng yuqori darajadasiz!','You have the top rank!','У вас высшее звание!']))];
+els.push(line('h4','',L3(['Darajalar','Ranks','Звания'])));RK.forEach(([need,name],i)=>{const e=row(`${i<=r?'✓ ':''}${L3(name)}`,need+' ★');if(i===r)e.classList.add('now');els.push(e)});
+els.push(line('h4','',L3(['Levellar','Levels','Уровни'])));LV.forEach((_,i)=>els.push(row(`Level ${i+1}`,i>unl?L3(['yopiq','locked','закрыт']):'★'.repeat(stv[i]||0)+'☆'.repeat(3-(stv[i]||0)))));
+panel(L3(['Kurs natijasi','Course result','Итог курса']),...els)};
+const badge=el('button','rank',stage,()=>result());badge.type='button';
+let seenRank=rank();
+const uiCourse=ui;ui=()=>{uiCourse();$('crs').hidden=true;$('m_lvl').textContent=course();if(mode==='level')$('s').textContent=course();
+badge.hidden=mode!=='level';badge.innerHTML=ic('cup')+'<span></span><b>?</b>';badge.querySelector('span').textContent=`${L3(RK[rank()][1])} · ★ ${stars()}`;
+if(rank()>seenRank){seenRank=rank();const name=L3(RK[seenRank][1]);setTimeout(()=>notice(L3(['Yangi daraja: ','New rank: ','Новое звание: '])+name),2200)}};
+ui();
+</script>
 </body></html>
