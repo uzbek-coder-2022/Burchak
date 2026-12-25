@@ -290,7 +290,7 @@ function arm(){clearTimeout(htimer);if(hs&&mode==='level')htimer=setTimeout(show
 function demoSolve(){level(lv);clearTimeout(htimer);busy=true;const list=path(),g=game;(function f(i){if(g!==game)return;if(i>=list.length)return ask(t('you'),t('again'),()=>level(lv));hint=list[i];animate(list[i],()=>{n++;hint=[];ui();setTimeout(()=>f(i+1),700)})})(0)}
 const level0=level;level=i=>{i=Math.max(0,Math.min(i,unl,9));res.close();hint=[];level0(i);store('lv',i);arm()};
 const move1=move;move=(p,done)=>{if(mode!=='level')return move1(p,done);clearTimeout(htimer);hint=[];busy=true;sel=null;dest=new Map;animate(p,()=>{n++;last=[p[0],p.at(-1)];won=marks.every(i=>B[i]===0);busy=false;
-if(won){unl=Math.max(unl,Math.min(9,lv+1));store('unl',unl);fanfare();ui();const k=n<=par?3:n<=par+1?2:1;stv[lv]=Math.max(stv[lv]||0,k);store('st',JSON.stringify(stv));const stars=' '+'★'.repeat(k)+'☆'.repeat(3-k);ui();n>lim()?ask(t('ok')+stars+'. '+t('study'),t('show'),demoSolve,lv<9?t('nl'):t('again'),()=>level(lv<9?lv+1:lv)):lv<9?ask(t('ok')+stars,t('nl'),()=>level(lv+1),t('again'),()=>level(lv)):ask(t('ok')+stars,t('again'),()=>level(lv))}
+if(won){unl=Math.max(unl,Math.min(9,lv+1));store('unl',unl);fanfare();ui();const k=n<=par?3:n<=par+1?2:1;stv[lv]=Math.max(stv[lv]||0,k);store('st',JSON.stringify(stv));const stars=' '+'★'.repeat(k)+'☆'.repeat(3-k);ui();lv<9?ask(t('ok')+stars,t('nl'),()=>level(lv+1),t('again'),()=>level(lv)):ask(t('ok')+stars,t('again'),()=>level(lv))}
 else{ui();arm()}})};
 /* home slider */
 const dots=el('div','sd',$('game'));[0,1,2].forEach(i=>el('button','s'+i,dots,()=>{slide=i;demo()}));
@@ -766,5 +766,55 @@ const play=()=>music($('music').selectedIndex);if($('music').selectedIndex>0){pl
 for(const ms of[0,300,1200])setTimeout(()=>{ui();draw()},ms)};
 document.addEventListener('visibilitychange',()=>document.hidden?leave():comeBack());
 addEventListener('pagehide',leave);addEventListener('pageshow',comeBack);addEventListener('blur',()=>away=true);addEventListener('focus',comeBack);
+</script>
+<style>#sq{display:inline-grid;place-items:center;vertical-align:middle;margin:0 0 0 8px}#sinfo{margin:6px 0;font-size:15px;line-height:1.6;text-align:center;white-space:pre-line}</style><script>
+/* "?" beside the move counter: how stars are earned on this level */
+const sq=document.createElement('button'),sinfo=document.createElement('p');sq.id='sq';sq.type='button';sq.className='q';sq.textContent='?';sinfo.id='sinfo';sinfo.hidden=true;$('n').after(sinfo);
+sq.onclick=()=>{sinfo.hidden=!sinfo.hidden;sq.setAttribute('aria-expanded',!sinfo.hidden)};
+let sLv=-1;
+const uiS=ui;ui=()=>{uiS();if(mode!=='level'){sinfo.hidden=true;sLv=-1;return}if(sLv!==lv){sLv=lv;sinfo.hidden=true}
+$('n').append(sq);sq.setAttribute('aria-expanded',!sinfo.hidden);sq.setAttribute('aria-label',L3(['Yulduzlar qanday beriladi','How stars are earned','Как даются звёзды']));
+sinfo.textContent=L3([`Qancha kam yursangiz, shuncha koʻp yulduz olasiz.\n★★★: ${par} yurishgacha\n★★☆: ${par+1} yurish\n★☆☆: ${par+2} va undan koʻp yurish`,`Fewer moves earn more stars.\n★★★: up to ${par} moves\n★★☆: ${par+1} moves\n★☆☆: ${par+2} moves or more`,`Чем меньше ходов, тем больше звёзд.\n★★★: ходов не больше ${par}\n★★☆: ходов ${par+1}\n★☆☆: ходов ${par+2} и больше`])};
+ui();
+</script>
+<style>#sinfo{display:none!important}
+.srow{display:flex;justify-content:space-between;gap:12px;padding:10px 4px;border-top:2px solid var(--line)}.srow b{color:#d99a00;white-space:nowrap}
+.grade{font-size:26px;font-weight:800;color:var(--accent);margin:6px 0}#crs{display:block;margin:8px auto}
+.act{display:block;width:100%;margin:10px 0 0}</style><script>
+/* star rules and course result, shown in the same kind of window as the hero picker */
+const panel=(title,...els)=>{const h=document.createElement('h3');h.textContent=title;pkBody.replaceChildren(h,...els);pkX.setAttribute('aria-label',Y[lang].close);if(!pk.open)pk.showModal()};
+const line=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls;e.textContent=text;return e};
+const row=(a,b)=>{const r=line('div','srow',''),x=document.createElement('b');x.textContent=b;r.append(line('span','',a),x);return r};
+const mv=()=>L3([' yurish',' moves',' ход.']);
+sq.setAttribute('aria-haspopup','dialog');
+sq.onclick=()=>panel(L3(['Yulduzlar','Stars','Звёзды'])+` · ${t("L")} ${lv+1}`,
+line('p','',L3(['Qancha kam yursangiz, shuncha koʻp yulduz olasiz.','Fewer moves earn more stars.','Чем меньше ходов, тем больше звёзд.'])),
+row('≤ '+par+mv(),'★★★'),row(par+1+mv(),'★★☆'),row(par+2+'+'+mv(),'★☆☆'));
+const done=()=>LV.every((_,i)=>stv[i]);
+function result(){const total=LV.reduce((a,_,i)=>a+(stv[i]||0),0),missing=LV.map((_,i)=>i+1).filter(i=>!stv[i-1]);
+const g=total>=27?['Usta','Master','Мастер']:total>=21?['Yaxshi','Good','Хорошо']:total>=15?['Oʻrtacha','Fair','Средне']:['Boshlovchi','Beginner','Новичок'];
+const els=[line('p','grade',missing.length?'…':L3(g)),line('p','',`★ ${total} / 30 (${Math.round(total/.3)}%)`)];
+if(missing.length)els.push(line('p','',L3(['Daraja chiqishi uchun bu levellarni qayta oʻynang: ','Replay these levels to get your grade: ','Переиграйте уровни, чтобы получить оценку: '])+missing.join(', ')));
+else{const g_=line('div','','');LV.forEach((_,i)=>g_.append(row(`${t("L")} ${i+1}`,'★'.repeat(stv[i])+'☆'.repeat(3-stv[i]))));els.push(line('p','',total<30?L3(['3 yulduzdan kam levellarni qayta oʻynab, natijani oshiring.','Replay levels below 3 stars to improve.','Переиграйте уровни без 3 звёзд.']):L3(['Hamma levelda 3 yulduz. Ajoyib!','Three stars on every level. Excellent!','Три звезды везде. Отлично!'])),g_)}
+if(won&&n>par){els.push(line('p','',hintText()));const b=line('button','act',learnText());b.onclick=()=>{pk.close();demoSolve()};els.push(b)}
+panel(L3(['Kurs natijasi','Course result','Итог курса']),...els)}
+const resShow=res.showModal;res.showModal=()=>{if(mode!=='level'||!won||lv!==9)return resShow();const g=game;window.confetti&&confetti({particleCount:150,spread:100});setTimeout(()=>{if(g===game)result()},1200)};
+const crs=el('button','crs',$('game'),result);
+const uiR=ui;ui=()=>{uiR();crs.hidden=!(mode==='level'&&done());crs.textContent=L3(['Kurs natijasi','Course result','Итог курса']);$('n').after(crs)};
+ui();
+</script>
+<style>#rn{margin:14px 0 8px;padding-top:12px;border-top:2px solid var(--line);font-size:15px}#r3{display:block;width:100%;margin:0}#rn[hidden],#r3[hidden]{display:none}</style><script>
+/* fewer than 3 stars: a note with a button to learn the best moves */
+const hintText=()=>L3(['3 yulduz uchun mana bu tugma orqali eng yaxshi yurishni oʻrganib yeching.','Want 3 stars? Use this button to learn the best moves, then solve it.','Хотите 3 звезды? Изучите лучшие ходы этой кнопкой и решите уровень.']);
+const learnText=()=>L3(['Eng yaxshi yurishni oʻrganish','Learn the best moves','Изучить лучшие ходы']);
+const rn=el('p','rn',res),r3=el('button','r3',res,()=>{res.close();demoSolve()});r3.type='button';
+const resNext=res.showModal;res.showModal=()=>{const low=mode==='level'&&won&&n>par;rn.hidden=r3.hidden=!low;rn.textContent=hintText();r3.textContent=learnText();resNext()};
+/* all lessons finished */
+let praised=false;
+function lessonsDone(){const list=line('div','','');[['Qadam','Step','Шаг'],['Sakrash','Jump','Прыжок'],['Zanjir','Chain','Цепочка'],['Maqsad','Goal','Цель']].forEach(k=>list.append(row(L3(k),'✓')));
+const act=(text,fn)=>{const b=line('button','act',text);b.onclick=()=>{pk.close();fn()};return b};
+panel(L3(['Oʻrganish natijasi','Lessons result','Итог обучения']),line('p','grade',L3(['Barakalla!','Well done!','Молодец!'])),line('p','',L3(['Darslarni muvaffaqiyatli oʻrgandingiz: 4 / 4','You completed all lessons: 4 / 4','Все уроки пройдены: 4 / 4'])),list,act(L3(['Levellarni boshlash','Start the levels','Начать уровни']),()=>go('level')),act(L3(['Oʻyin oʻynash','Play a game','Играть']),()=>go('setup')))}
+const uiL=ui;ui=()=>{uiL();const fin=mode==='lesson'&&les===LS.length-1&&won;if(!fin){praised=false;return}if(praised)return;praised=true;const g=game;window.confetti&&confetti({particleCount:150,spread:100});setTimeout(()=>{if(g===game)lessonsDone()},900)};
+ui();
 </script>
 </body></html>
