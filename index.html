@@ -1045,4 +1045,20 @@ ds.hidden=!(bot&&step_===2);$('go').hidden=step_===0;$('learn').hidden=true;
 if(step_===1){$('go').textContent=L3(['Keyingi','Next','Далее']);$('go').insertAdjacentHTML('afterbegin',ic('fwd'))}};
 ui();
 </script>
+<style>/* no analysis button on the game board: history review is view-only */#stage #antools{display:none!important}</style>
+<style>#stage .old{pointer-events:none}</style><script>
+/* home slider: drag with a finger, the slide follows and settles */
+(()=>{let x0=null,dx=0,t0=0;const later=()=>{clearTimeout(slideT);slideT=setTimeout(()=>{if(mode==='home'){slide=(slide+1)%3;demo()}},4500)};
+const mine=e=>mode==='home'&&e.target===cv,back=()=>{cv.animate([{translate:dx+'px'},{translate:'0px'}],{duration:220,easing:'ease-out'});cv.style.translate='';later()};
+stage.addEventListener('pointerdown',e=>{if(!mine(e)||!e.isPrimary)return;e.stopPropagation();x0=e.clientX;dx=0;t0=e.timeStamp;clearTimeout(slideT);stage.querySelectorAll('.old').forEach(o=>o.remove());cv.getAnimations().forEach(a=>a.cancel());cv.setPointerCapture(e.pointerId)},true);
+stage.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;cv.style.translate=dx+'px'},true);
+stage.addEventListener('pointerup',e=>{if(x0===null)return;e.stopPropagation();x0=null;const w=cv.offsetWidth,flick=Math.abs(dx)>25&&e.timeStamp-t0<250;
+if(Math.abs(dx)<w*.18&&!flick)return back();
+const dir=dx<0?1:-1;cv.style.translate='';slide=(slide+dir+3)%3;demo();
+const old=stage.querySelector('.old');cv.getAnimations().forEach(a=>a.cancel());const o={duration:320,easing:'cubic-bezier(.23,1,.32,1)'};
+if(old){old.getAnimations().forEach(a=>a.cancel());old.animate([{transform:`translateX(${dx}px)`},{transform:`translateX(${-dir*105}%)`}],{...o,fill:'forwards'}).onfinish=()=>old.remove()}
+cv.animate([{transform:`translateX(${dx+dir*w}px)`},{transform:'none'}],o)},true);
+stage.addEventListener('pointercancel',()=>{if(x0===null)return;x0=null;back()},true);
+const uiSwipe=ui;ui=()=>{uiSwipe();cv.style.touchAction=mode==='home'?'pan-y':''};ui()})();
+</script>
 </body></html>
