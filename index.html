@@ -1012,4 +1012,11 @@ ui();
 #menu #m_lvl .name{font-size:15px}#menu #m_lvl .pct{top:-9px;right:-3px;font-size:11px;line-height:18px;padding:0 8px}
 #menu #m_lvl .prog{border-radius:12px 12px 9px 9px}
 </style>
+<style>
+/* lesson steps: compact, number beside the name */
+#dots i,#dots i.on{flex-direction:row;justify-content:center;gap:4px;height:40px;padding:0 2px;font-size:12px;white-space:nowrap;border-radius:12px;border-bottom-width:4px}
+#dots i::before{width:18px;height:18px;flex:none;font-size:11px}
+/* course percent sits inside the button, so snow on the top edge cannot cover it */
+#menu #m_lvl .pct{position:static;line-height:18px;padding:0 7px;font-size:11px}
+</style>
 </body></html>
