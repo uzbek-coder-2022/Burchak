@@ -37,7 +37,7 @@ const top_=(u,v,z=0)=>{const c=Math.cos(ang),n=Math.sin(ang),f=1/(Math.abs(c)+Ma
 const dot=(X,Y,r,fill)=>{x.beginPath();x.arc(X,Y,r,0,7);x.fillStyle=fill;x.fill()};
 const man=(u,v,p,lift)=>{const[X,Y,q]=top_(u,v,lift),[c,edge]=C[col[p]],r=q*.4;dot(X,Y+q*.07,r,edge);let fill=c;if(c.map){fill=x.createLinearGradient(X-r,Y-r,X+r,Y+r);fill.addColorStop(0,c[0]);fill.addColorStop(1,c[1])}dot(X,Y,r,fill);x.strokeStyle=edge;x.lineWidth=q*.035;
 if(sty===2){x.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,k=r*(i%2?.28:.62);x.lineTo(X+Math.cos(a)*k,Y+Math.sin(a)*k)}x.fillStyle=edge;x.fill()}else if(sty===0)for(const k of[.72,.45,.2]){x.beginPath();x.arc(X,Y,r*k,0,7);x.stroke()}else dot(X-r*.3,Y-r*.3,r*.25,'#fff5')};
-const deep=draw;draw=()=>{if(!full)return deep();W=cv.clientWidth;if(!W)return;H=W;P=top_;const d=devicePixelRatio||1;cv.width=cv.height=W*d;x.setTransform(d,0,0,d,0,0);x.fillStyle='#5c3720';x.fillRect(0,0,W,W);
+const deep=draw,normalP=P;draw=()=>{if(!full){P=normalP;return deep()}W=cv.clientWidth;if(!W)return;H=W;P=top_;const d=devicePixelRatio||1;cv.width=cv.height=W*d;x.setTransform(d,0,0,d,0,0);x.fillStyle='#5c3720';x.fillRect(0,0,W,W);
 for(let i=0;i<64;i++){const s=quad(i);poly(s,BD[brd][((i>>3)+i)&1]);const h=hint.includes(i)?'#29c5ffaa':marks.includes(i)||(les!==null&&!won&&LS[les][2]===i)?'#ffd000bb':last.includes(i)||sel===i?'#7fa832aa':'';if(h)poly(s,h)}
 for(const k of dest.keys()){const[X,Y,q]=top_((k&7)+.5,(k>>3)+.5);dot(X,Y,q*.17,'#2f6b1f')}
 B.forEach((p,i)=>{if(p>=0)man((i&7)+.5,(i>>3)+.5,p,sel===i?.25:0)});
