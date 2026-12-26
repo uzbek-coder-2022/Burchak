@@ -294,3 +294,7 @@ body[data-mode=edit] #game.wide:not([hidden]){display:flex;flex-direction:column
 body[data-mode=edit] #game>#s{order:-2;margin-bottom:0}
 body[data-mode=edit] #game>#stage{order:-1;margin-left:auto;margin-right:auto}
 body[data-mode=edit] #game>#side{width:100%}
+
+/* course map: still scrolls, but the scrollbar is not shown */
+#map .scroll{scrollbar-width:none;-ms-overflow-style:none}
+#map .scroll::-webkit-scrollbar{display:none}
