@@ -288,3 +288,9 @@ main,main.big,body:has(#game.onmap:not([hidden])) main{width:100%;max-width:760p
 body[data-mode=play] #game.wide:not([hidden]){display:block}
 body[data-mode=play] #stage{margin-left:auto;margin-right:auto}
 #game.wide:not([hidden]){row-gap:0}#game.wide>#s{margin-bottom:12px}
+
+/* board analysis: status, then the board, then every button under it */
+body[data-mode=edit] #game.wide:not([hidden]){display:flex;flex-direction:column;gap:8px}
+body[data-mode=edit] #game>#s{order:-2;margin-bottom:0}
+body[data-mode=edit] #game>#stage{order:-1;margin-left:auto;margin-right:auto}
+body[data-mode=edit] #game>#side{width:100%}
