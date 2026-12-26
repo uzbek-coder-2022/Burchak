@@ -1019,4 +1019,30 @@ ui();
 /* course percent sits inside the button, so snow on the top edge cannot cover it */
 #menu #m_lvl .pct{position:static;line-height:18px;padding:0 7px;font-size:11px}
 </style>
+<style>
+/* percent back in its corner; snow is cleared around it */
+#menu #m_lvl .pct{position:absolute;top:-9px;right:-3px}
+/* windows always fit the visible screen */
+dialog,#dlg,#lg,#ny,#pk,#end,#res{max-height:calc(100vh - 48px)!important;max-height:calc(100dvh - 48px)!important}
+.dbody,#end .dbody{max-height:calc(100vh - 52px);max-height:calc(100dvh - 52px);overflow-x:hidden}
+.dbody :is(button,select,label,input,img){max-width:100%}.set{min-width:0}.set>:first-child{min-width:0}
+/* rules text at the very bottom of the home page */
+#home{margin:16px 0 0;padding-bottom:96px}#home #r{font-size:15px;opacity:.85}#menu{margin-bottom:0}
+/* game setup, one step at a time */
+#setup h3{margin:12px 0;text-align:center;font-size:20px}#bt{display:flex;flex-direction:column;gap:10px}#bt[hidden]{display:none}#bt button{width:100%;height:64px;margin:0;font-size:18px}
+</style><script>
+const snow0=snowing;snowing=()=>{snow0();const pc=document.querySelector('#m_lvl .pct');if(fx!=='snow'||!pc||!pc.offsetWidth)return;const r=pc.getBoundingClientRect();snowC.getContext('2d').clearRect(r.left-2,r.top-8,r.width+4,r.height+10)};
+main.append(home);
+let step_=0;const stp=document.createElement('h3');$('setup').prepend(stp);
+const goStep=go;go=m=>{if(m==='setup')step_=0;goStep(m)};
+for(const[id,v]of[['bf',false],['bc',true]])$(id).onclick=()=>{bot=v;step_=1;save();ui();scrollTo(0,0)};
+const startNow=$('go').onclick;$('go').onclick=()=>{if(step_!==1)return startNow();if(!names[0].trim()){const box=$('pl').querySelector('input');box.setAttribute('aria-invalid','true');box.focus();return notice(t('need'))}step_=2;ui();scrollTo(0,0)};
+const backStep=hb.onclick;hb.onclick=e=>{if(mode==='setup'&&step_>0){step_--;return ui()}backStep.call(hb,e)};
+const uiStep=ui;ui=()=>{uiStep();if(mode!=='setup')return;
+stp.textContent=step_===0?L3(['Kim bilan oʻynaysiz?','Who do you play with?','С кем играете?']):bot&&step_===2?L3(['Kompyuter','Computer','Компьютер']):L3([`${step_}-oʻyinchi`,`Player ${step_}`,`Игрок ${step_}`]);
+$('bt').hidden=step_!==0;$('pl').hidden=step_===0;[...$('pl').children].forEach((f,i)=>{f.hidden=i!==step_-1;const g=f.querySelector('legend');if(g)g.hidden=true});
+ds.hidden=!(bot&&step_===2);$('go').hidden=step_===0;$('learn').hidden=true;
+if(step_===1){$('go').textContent=L3(['Keyingi','Next','Далее']);$('go').insertAdjacentHTML('afterbegin',ic('fwd'))}};
+ui();
+</script>
 </body></html>
