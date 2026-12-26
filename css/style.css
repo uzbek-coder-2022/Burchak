@@ -260,17 +260,17 @@ body.bigb{overflow:hidden}body.bigb #fxo.tree{display:none}
 body.bigb #stage{position:fixed;inset:0;z-index:45;max-width:none;margin:0;border-radius:0;background:var(--bg);display:flex;align-items:center;justify-content:center}
 body.bigb #c{width:min(100vw,calc(100vh - 150px));width:min(100vw,calc(100dvh - 150px));border-radius:0}
 body.bigb #bigcap{display:block;position:absolute;top:62px;left:8px;right:8px;font-weight:900;font-size:15px}
-body.bigb #bigbtn{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);left:50%;translate:-50% 0;margin:0;white-space:nowrap}
 
-/* enlarge button: a bar on the board's bottom edge */
-#stage #c{border-radius:18px 18px 0 0}#stage #bigbtn{width:100%;min-height:42px;margin:0;border-radius:0 0 18px 18px;border-width:2px 0 0}
-#stage #bigbtn[hidden]+*{display:block}#stage:has(#bigbtn[hidden]) #c{border-radius:18px}#stage #auto{bottom:50px}
-body.bigb #stage #bigbtn{width:max-content;border-radius:14px;border-width:2px}body.bigb #c{border-radius:0}
+/* enlarge button: an icon in the board's bottom right corner */
+#stage #c{border-radius:18px}
+#stage #bigbtn{position:absolute;right:8px;bottom:8px;width:46px;min-width:46px;height:46px;margin:0;padding:0;z-index:2}
+#stage #bigbtn[hidden]{display:none}#stage #auto{max-width:calc(100% - 124px)}
+body.bigb #stage #bigbtn{bottom:calc(env(safe-area-inset-bottom,0px) + 8px)}body.bigb #c{border-radius:0}
 /* the board always fits the screen height */
-body:not(.bigb) #stage{max-width:min(760px,max(260px,calc((100vh - 170px)/.86)));max-width:min(760px,max(260px,calc((100dvh - 170px)/.86)))}
-body[data-mode=play]:not(.bigb) #stage{max-width:min(760px,max(260px,calc((100vh - 300px)/.86)));max-width:min(760px,max(260px,calc((100dvh - 300px)/.86)))}
-body[data-mode=edit]:not(.bigb) #stage,body[data-mode=level]:not(.bigb) #stage{max-width:min(760px,max(260px,calc((100vh - 220px)/.86)));max-width:min(760px,max(260px,calc((100dvh - 220px)/.86)))}
-@media(max-height:500px){body[data-mode]:not(.bigb) #stage{max-width:min(100%,max(260px,calc((100dvh - 120px)/.86)))}}
+body:not(.bigb) #stage{max-width:min(760px,max(260px,calc((100vh - 128px)/.86)));max-width:min(760px,max(260px,calc((100dvh - 128px)/.86)))}
+body[data-mode=play]:not(.bigb) #stage{max-width:min(760px,max(260px,calc((100vh - 258px)/.86)));max-width:min(760px,max(260px,calc((100dvh - 258px)/.86)))}
+body[data-mode=edit]:not(.bigb) #stage,body[data-mode=level]:not(.bigb) #stage{max-width:min(760px,max(260px,calc((100vh - 178px)/.86)));max-width:min(760px,max(260px,calc((100dvh - 178px)/.86)))}
+@media(max-height:500px){body[data-mode]:not(.bigb) #stage{max-width:min(100%,max(260px,calc((100dvh - 78px)/.86)))}}
 /* wide screens: tools and history beside the board, narrow screens: below it */
 #side{min-width:0}
 @media(min-width:760px),(min-width:640px) and (orientation:landscape){

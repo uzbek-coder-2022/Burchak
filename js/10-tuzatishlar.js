@@ -49,7 +49,8 @@ const goBig=go;go=m=>{if(full)setBig(false);goBig(m)};
 const uiBig=ui;ui=()=>{uiBig();const lvl=ds.options[diff]?.text||'';
 if(mode==='play'&&bot){const card=$('players').children[1];if(card){const e=document.createElement('small');e.className='lvlb';e.textContent=L3(['Daraja: ','Level: ','Уровень: '])+lvl;card.querySelector('div').append(e)}}
 big.hidden=!['play','level','lesson','edit'].includes(mode)||$('game').classList.contains('onmap');
-big.innerHTML=ic(full?'x':'frost')+'<span></span>';big.lastChild.textContent=full?L3(['Kichraytirish','Smaller board','Уменьшить']):L3(['Doskani kattalashtirish','Enlarge board','Увеличить доску']);
+big.innerHTML=ic('frost');big.firstChild.firstChild.setAttribute('d',full?'M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5':'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5');
+big.title=full?L3(['Kichraytirish','Smaller board','Уменьшить']):L3(['Doskani kattalashtirish','Enlarge board','Увеличить доску']);big.setAttribute('aria-label',big.title);
 cap.textContent=$('s').textContent+(mode==='play'&&bot?` · ${lvl}`:'');if(full)draw()};
 ui();
 })();
