@@ -1,3 +1,5 @@
+Burchak 3D
+ · HTML
 <!doctype html><html lang="uz"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Burchak 3D</title>
@@ -805,7 +807,7 @@ ui();
 </script>
 <style>#rn{margin:14px 0 8px;padding-top:12px;border-top:2px solid var(--line);font-size:15px}#r3{display:block;width:100%;margin:0}#rn[hidden],#r3[hidden]{display:none}</style><script>
 /* fewer than 3 stars: a note with a button to learn the best moves */
-const hintText=()=>L3(['3 yulduz uchun mana bu tugma orqali eng yaxshi yurishni oʻrganib yeching.','Want 3 stars? Use this button to learn the best moves, then solve it.','Хотите 3 звезды? Изучите лучшие ходы этой кнопкой и решите уровень.']);
+const hintText=()=>L3(['3 yulduz olish usuli','How to get 3 stars','Как получить 3 звезды']);
 const learnText=()=>L3(['Eng yaxshi yurishni oʻrganish','Learn the best moves','Изучить лучшие ходы']);
 const rn=el('p','rn',res),r3=el('button','r3',res,()=>{res.close();demoSolve()});r3.type='button';
 const resNext=res.showModal;res.showModal=()=>{const low=mode==='level'&&won&&n>par;rn.hidden=r3.hidden=!low;rn.textContent=hintText();r3.textContent=learnText();resNext()};
@@ -828,7 +830,7 @@ ui();
 #tools #t_def{grid-column:auto;width:auto;justify-self:center;align-self:center}</style><script>/* course: name, rank badge on the board, full data behind "?" */
 I.cup='M7 4h10v5a5 5 0 0 1-10 0zM7 6H4q0 5 4 5M17 6h3q0 5-4 5M12 14v4M8 20h8';
 const RK=[[0,['Yangi boshlovchi','Novice','Новичок']],[6,['Havaskor','Amateur','Любитель']],[12,['Tajribali','Skilled','Опытный']],[18,['Usta','Expert','Знаток']],[24,['Mohir usta','Master','Мастер']],[30,['Grossmeyster','Grandmaster','Гроссмейстер']]];
-const stars=()=>LV.reduce((a,_,i)=>a+(stv[i]||0),0),rank=()=>RK.reduce((r,[need],i)=>stars()>=need?i:r,0),course=()=>L3(['Kurs','Course','Курс'])+` (lvl ${lv+1})`;
+const stars=()=>LV.reduce((a,_,i)=>a+(stv[i]||0),0),rank=()=>RK.reduce((r,[need],i)=>stars()>=need?i:r,0),course=()=>L3(['Kurs','Course','Курс']);
 result=()=>{const s=stars(),r=rank(),next=RK[r+1];
 const els=[line('p','grade',L3(RK[r][1])),line('p','',`★ ${s} / 30`),line('p','',next?L3([`Keyingi daraja: ${next[1][0]}. Yana ${next[0]-s} ★ kerak.`,`Next rank: ${next[1][1]}. ${next[0]-s} ★ to go.`,`Следующее звание: ${next[1][2]}. Ещё ${next[0]-s} ★.`]):L3(['Eng yuqori darajadasiz!','You have the top rank!','У вас высшее звание!']))];
 els.push(line('h4','',L3(['Darajalar','Ranks','Звания'])));RK.forEach(([need,name],i)=>{const e=row(`${i<=r?'✓ ':''}${L3(name)}`,need+' ★');if(i===r)e.classList.add('now');els.push(e)});
@@ -841,4 +843,169 @@ badge.hidden=mode!=='level';badge.innerHTML=ic('cup')+'<span></span><b>?</b>';ba
 if(rank()>seenRank){seenRank=rank();const name=L3(RK[seenRank][1]);setTimeout(()=>notice(L3(['Yangi daraja: ','New rank: ','Новое звание: '])+name),2200)}};
 ui();
 </script>
+<style>#stage #auto{position:absolute;left:8px;right:8px;bottom:8px;width:max-content;max-width:calc(100% - 16px);margin:0 auto;z-index:2;display:flex;align-items:center;gap:6px}#stage #auto[hidden]{display:none}
+#end{overflow:visible;padding:0;border:2px solid var(--line)}#end .dbody{padding:18px 16px}#end h3{text-align:center;font-size:17px;margin:0 0 10px}#end .dbody button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:8px 0}#end .cx{position:absolute;top:-16px;right:-12px;margin:0;padding:0;display:flex;align-items:center;justify-content:center}#end .cx{color:var(--ink)}#end .cx svg{fill:none;stroke:currentColor!important}#fxo.tree svg{width:58px!important;height:82px!important}
+#menu #m_lvl{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 8px 4px 0;border-radius:14px;border:2px solid var(--line);border-bottom-width:5px;text-align:left;overflow:visible}
+#m_lvl .blob{align-self:stretch;display:flex;align-items:center;padding:0 10px;border-radius:11px 18px 18px 11px;background:#a55fd622;color:#a55fd6}#m_lvl .blob .ic{width:20px;height:20px}#m_lvl .name{font-weight:700}
+#m_lvl .pct{position:absolute;top:-8px;right:6px;background:#a55fd6;color:#fff;border-radius:20px;padding:0 7px;font-size:11px;font-weight:900}#m_lvl .prog{position:absolute;left:12px;right:12px;bottom:0;height:4px;border-radius:6px;background:var(--line);overflow:hidden}#m_lvl .prog i{display:block;height:100%;background:#a55fd6}</style><script>I.book='M12 6C9 4 5 4 3 5v14c2-1 6-1 9 1 3-2 7-2 9-1V5c-2-1-6-1-9 1zM12 6v14';I.check='M4 12l5 5L20 6';
+/* a suggestion belongs to one position: drop it for good once the board changes */
+const draw2=draw;draw=()=>{if(arrow&&(mode!=='edit'||B.join()!==akey)){arrow=null;akey='';last=[];marks=[];note.remove()}draw2()};
+for(const id of['t_rm','t_def','clr']){const b=$(id),f=b.onclick;b.onclick=e=>{arrow=null;akey='';last=[];marks=[];note.remove();f.call(b,e)}}
+/* draw / resign / time windows look like the language window */
+menu_=(text,list)=>{const body=document.createElement('div'),h=document.createElement('h3'),cx=document.createElement('button');body.className='dbody';h.textContent=text;cx.type='button';cx.className='cx';cx.setAttribute('aria-label',Y[lang].close);cx.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg>';cx.onclick=()=>end.close();
+const icons={[t('dr')]:'draw',[t('rs')]:'flag',[t('ct')]:'play',[t('yes')]:'check',[t('no')]:'x'};body.append(h,...list.map(([l,f])=>{const b=document.createElement('button'),s=document.createElement('span');b.type='button';s.textContent=l;b.innerHTML=ic(icons[l]||'check');b.append(s);b.onclick=()=>{end.close();f&&f()};return b}));end.replaceChildren(body,cx);end.showModal()};
+/* finish button on the board edge, course card with progress */
+const uiCard=ui;ui=()=>{uiCard();const a=$('auto');stage.append(a);if(!a.querySelector('svg'))a.insertAdjacentHTML('afterbegin',ic('fwd'));
+const pct=LV.filter((_,i)=>stv[i]).length*10,m=$('m_lvl');m.innerHTML=`<span class="blob">${ic('book')}</span><span class="name"></span><span class="pct">${pct}%</span><span class="prog"><i style="width:${pct}%"></i></span>`;m.querySelector('.name').textContent=course()};
+ui();
+</script>
+<style>
+/* course card, shaped like the person's reference */
+#menu #m_lvl{grid-column:1/-1;order:-1;height:62px;min-height:62px;margin:10px 4px 6px;padding:0;gap:12px;border:3px solid var(--line);border-bottom-width:6px;border-radius:26px;background:var(--panel);color:var(--ink)}
+#m_lvl .blob{position:absolute;left:0;top:0;bottom:0;width:66px;padding:0 0 3px;justify-content:center;border-radius:23px 0 0 20px;background:#a55fd62e;color:#b56ee8;clip-path:path('M0 0H24C40 4 57 9 60 18C62 25 58 31 54 39C51 48 49 53 38 53H0Z')}
+#m_lvl .blob .ic{width:28px;height:28px;margin-right:8px}
+#m_lvl .name{margin-left:76px;font-size:20px;font-weight:900}
+#m_lvl .pct{top:-13px;right:-4px;padding:2px 12px;font-size:14px;font-weight:900;line-height:20px}
+#m_lvl .prog{position:absolute;inset:0;height:auto;background:none;border-radius:23px 23px 20px 20px;overflow:hidden;pointer-events:none}
+#m_lvl .prog i{position:absolute;left:0;bottom:0;height:5px;background:#a55fd6;border-radius:0 5px 5px 0}
+</style>
+<style>
+/* 2+2 menu in the site colours, icons on every button */
+#menu{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 90px}#menu[hidden]{display:none}
+#menu button,#menu #m_lvl{grid-column:auto;order:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:84px;min-height:84px;margin:0;padding:6px;border:2px solid var(--line);border-bottom-width:5px;border-radius:20px;background:var(--panel);color:var(--ink);font-size:16px;font-weight:700}
+#menu button>.ic,#m_lvl .blob{color:var(--accent)}#menu button>.ic,#m_lvl .blob .ic{width:30px;height:30px;margin:0}
+#m_lvl .blob{position:static;width:auto;padding:0;background:none;clip-path:none}#m_lvl .name{margin:0;font-size:16px;font-weight:700}
+#m_lvl .pct{background:var(--accent);color:var(--on);top:-9px;right:-3px;font-size:12px}#m_lvl .prog{border-radius:18px 18px 15px 15px}#m_lvl .prog i{background:var(--accent)}
+#bt button,#go,#tools button,#best1,#best2,#rot,#res button{display:inline-flex;align-items:center;justify-content:center;gap:8px}#go,#res button{display:flex}#tools[hidden],#res button[hidden],#tools button[hidden],#best1[hidden],#best2[hidden],#rot[hidden]{display:none}
+</style>
+<script>
+I.cpu='M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4';I.move='M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3';I.plus='M12 5v14M5 12h14';
+const deco=(id,k)=>{const b=$(id);if(b&&!b.querySelector('svg'))b.insertAdjacentHTML('afterbegin',ic(k))};
+const uiIcons=ui;ui=()=>{uiIcons();for(const[id,k]of[['m_play','play'],['m_les','book'],['m_an','eye'],['bf','user'],['bc','cpu'],['go','play'],['rot','redo'],['t_mo','move'],['t_a0','plus'],['t_a1','plus'],['t_rm','x'],['t_def','home'],['best1','bulb'],['best2','bulb']])deco(id,k);const blob=document.querySelector('#m_lvl .blob');if(blob)blob.innerHTML=ic('cup')};
+const resOpen=res.showModal;res.showModal=()=>{deco('r1','fwd');deco('r2','redo');resOpen()};
+E.a0=['1-tosh','Side 1','Шашка 1'];E.a1=['2-tosh','Side 2','Шашка 2'];
+ui();
+</script>
+<style>#side #tools:not([hidden]),#bar:has(#best1:not([hidden])){display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0}#side #tools button,#bar:has(#best1:not([hidden])) button{margin:0;min-width:0;padding:8px 6px;font-size:14px}#t_def,#bar:has(#best1:not([hidden])) #rot{grid-column:1/-1!important;width:100%!important;justify-self:stretch!important}button>.ic,button>.chip{flex:none}#t_a0,#t_a1{order:1}#t_def{order:2}</style>
+<style>#res{text-align:center}#res button{margin-left:auto;margin-right:auto}#res #r1,#res #r2{display:inline-flex;align-items:center;justify-content:center;vertical-align:top;width:calc(50% - 10px);margin:4px;padding:8px 4px;gap:6px;font-size:15px;white-space:nowrap}#res #r1[hidden],#res #r2[hidden]{display:none}#res #r1:has(+#r2[hidden]){display:flex;width:max-content;max-width:100%;margin:4px auto;padding:8px 20px}</style>
+<script>
+/* the icon follows the label: retry, show, or next */
+const resIcons=res.showModal;res.showModal=()=>{for(const b of[r1,r2]){b.querySelector('svg')?.remove();const s=b.textContent;if(s)b.insertAdjacentHTML('afterbegin',ic(s===t('again')?'redo':s===t('show')?'eye':'fwd'))}resIcons()};
+</script>
+<style>#game.quiet #tools,#game.quiet #bar{display:none!important}#stage #antools{position:absolute;right:8px;bottom:8px;margin:0;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;font-size:14px}#stage #antools[hidden]{display:none}</style>
+<script>
+/* after a game: only the history and the suggestion; analysis tools wait behind one button */
+let rev=false,toolsOn=false;const antools=el('button','antools',stage,()=>{toolsOn=!toolsOn;ui()});
+const goRev=go;go=m=>{rev=false;toolsOn=false;goRev(m)};
+const reviewOnly=review;review=e=>{reviewOnly(e);rev=true;const text=$('s').textContent;ui();$('s').textContent=text};
+const uiRev=ui;ui=()=>{uiRev();const edit=mode==='edit';if(edit&&!rev)histBox.hidden=true;game_.classList.toggle('quiet',edit&&rev&&!toolsOn);antools.hidden=!(edit&&rev);antools.innerHTML=ic(toolsOn?'x':'eye')+'<span></span>';antools.lastChild.textContent=t('an');antools.setAttribute('aria-pressed',toolsOn);if(edit&&rev)$('s').textContent=t('cmp')};
+/* the back arrow must not drop a running game without asking */
+E.leave=['O‘yindan chiqasizmi? Yurishlar saqlanmaydi.','Leave the game? Your moves will be lost.','Выйти из игры? Ходы не сохранятся.'];E.exit=['Chiqish','Leave','Выйти'];
+const backHome=hb.onclick;let snap=null;
+/* one step back: review -> the finished game, game -> the game setup page, anything else -> home */
+const reviewKeep=review;review=e=>{if(mode==='play')snap={B:B.slice(),turn,moves:moves.slice(),winner,extra,over,log:log.slice()};reviewKeep(e)};
+function resume(){const s=snap;go('play');B=s.B.slice();turn=s.turn;moves=s.moves.slice();winner=s.winner;extra=s.extra;over=s.over;log=s.log.slice();busy=!!over;cheered=true;sel=null;dest=new Map;last=[];ui();spin();botTurn()}
+hb.onclick=e=>{if(mode==='edit'&&rev&&snap)return resume();if(mode!=='play')return backHome.call(hb,e);if(log.length&&!over&&winner===null)return menu_(t('leave'),[[t('ct')],[t('exit'),()=>go('setup')]]);go('setup')};
+ui();
+</script>
+<style>
+#map[hidden]{display:none}#game.onmap>*:not(#map){display:none!important}
+body:has(#game.onmap:not([hidden])){overflow:hidden}
+body:has(#game.onmap:not([hidden])) main{display:flex;flex-direction:column;max-width:none;padding:0;height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+body:has(#game.onmap:not([hidden])) header{padding:8px 12px;border-bottom:2px solid var(--line);background:var(--panel)}
+body:has(#game.onmap:not([hidden])) #fxo.tree{display:none}
+#game.onmap:not([hidden]){display:flex;flex-direction:column;flex:1;min-height:0}
+#map{display:flex;flex-direction:column;flex:1;min-height:0}
+#map .scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;background:repeating-conic-gradient(from 45deg,color-mix(in srgb,var(--line) 35%,transparent) 0 25%,transparent 0 50%) 0 0/120px 120px}
+#map .road{position:relative;height:1180px;max-width:440px;margin:auto}
+#map .node{position:absolute;width:100px;height:104px;min-height:104px;margin:0 0 0 -50px;padding:0;border:0;background:none;color:var(--ink);opacity:1;transition:translate .15s}
+#map .node:active:not(:disabled){translate:0 5px}
+#map .tile{position:absolute;left:0;right:0;top:4px;height:72px;filter:drop-shadow(0 9px 0 var(--d)) drop-shadow(0 6px 6px #0002)}
+#map .tile::before{content:"";position:absolute;left:14px;top:0;width:72px;height:72px;box-sizing:border-box;border-radius:18px;background:var(--c);border:5px solid var(--r);transform:scaleY(.66) rotate(45deg);transform-origin:50% 50%}
+#map .node{--c:var(--panel);--r:var(--line);--d:color-mix(in srgb,var(--line) 70%,#456)}
+#map .done,#map .cur{--c:var(--accent);--r:color-mix(in srgb,var(--accent) 65%,#fff);--d:color-mix(in srgb,var(--accent) 55%,#000)}
+#map .mark{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;font-weight:900;color:color-mix(in srgb,var(--ink) 45%,var(--panel))}
+#map .done .mark{color:var(--on);font-size:32px}
+#map .node .stars{position:absolute;left:-10px;right:-10px;bottom:-6px;color:#e8a600;font-size:22px;letter-spacing:2px;text-shadow:0 2px 0 var(--panel)}
+#map .pawn{position:absolute;left:20px;top:-42px;width:60px;animation:hop .8s ease-in-out infinite alternate;z-index:1}
+#map .pawn .av{display:block;width:44px;height:44px;margin:0 auto -2px;border:3px solid var(--panel);box-shadow:0 3px 8px #0003}#map .pawn svg.disc{display:block;width:60px;height:36px}
+@keyframes hop{to{translate:0 -6px}}
+#map .deco{position:absolute;width:80px;height:80px;color:var(--accent);opacity:.4;pointer-events:none}
+#map .foot{background:var(--panel);border-top:2px solid var(--line);padding:10px 14px 12px}
+#map .info{display:flex;justify-content:space-between;max-width:440px;margin:auto;font-weight:900}
+#map .bar{height:12px;max-width:440px;margin:6px auto 10px;border-radius:8px;background:var(--line);overflow:hidden}#map .bar i{display:block;height:100%;background:var(--accent)}
+#map .acts{display:flex;gap:10px;max-width:440px;margin:auto}#map .acts button{height:56px;margin:0;opacity:1}
+#map .acts .main{flex:1;width:auto;border-bottom:5px solid color-mix(in srgb,var(--accent) 60%,#000)}
+#map .acts .res{width:60px;padding:0;display:grid;place-items:center;flex:none}#map .res .ic{width:28px;height:28px;color:var(--accent)}
+@media(prefers-reduced-motion:reduce){#map .pawn{animation:none}}
+</style>
+<script>
+/* course map: a road of 10 tiles, a game piece on the current one, the rest locked */
+(()=>{
+const map=el('div','map',$('game'));let onMap=false,scroll=false;
+const X_=[50,68,78,66,48,30,22,34,52,68],tr=a=>a[li()];
+const sh='<ellipse cx="52" cy="112" rx="36" ry="7" fill="#0b2a1c" opacity=".18"/>',ball=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#2f7d4f"/><circle cx="${x-r*.15}" cy="${y-r*.18}" r="${r*.8}" fill="#43995f"/><circle cx="${x-r*.3}" cy="${y-r*.38}" r="${r*.42}" fill="#6dbb77"/>`;
+const ART={oak:sh+'<path d="M44 112q5-18 3-44h12q-2 26 4 44q-9-4-19 0z" fill="#8a5a36"/><path d="M54 68q0 26 9 44l-8-2q-3-22-1-42z" fill="#6b4226"/><path d="M50 80L36 66M55 76l13-12" stroke="#7a4d2e" stroke-width="4" stroke-linecap="round"/>'+ball(30,58,22)+ball(72,56,23)+ball(50,34,28)+ball(52,60,20),
+pine:sh+'<path d="M45 92h11v20H45z" fill="#7a4d2e"/>'+[[96,40],[72,33],[48,26]].map(([y,w])=>`<path d="M50 ${y-48}L${50+w} ${y}q-${w} 12-${w*2} 0z" fill="#2a7a55"/><path d="M50 ${y-48}L${50-w} ${y}q${w/2} 6 ${w} 6z" fill="#3f9a6b"/>`).join(''),
+rock:sh+'<path d="M16 110l8-30 22-14 24 10 16 34z" fill="#9aa8ae"/><path d="M24 80l22-14 6 22-18 22H16z" fill="#c3ced2"/><path d="M52 88l18-12 16 34H58z" fill="#7d8b92"/><path d="M14 112q4-16 10 0q5-12 10 0zM70 112q6-18 11 0q4-10 9 0z" fill="#43995f"/>',
+bush:sh+ball(30,98,16)+ball(70,98,16)+ball(50,88,22)+[[34,90,'#fff'],[58,78,'#ffd54a'],[72,96,'#fff'],[48,100,'#ff8a9a']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="4.500" fill="${c}"/><circle cx="${x}" cy="${y}" r="1.600" fill="#e89a00"/>`).join('')};
+const DECO=[[3,960,'bush'],[5,790,'oak'],[72,560,'pine'],[72,335,'oak'],[4,140,'pine'],[8,20,'rock'],[78,900,'rock'],[3,500,'bush']];
+function open_(i){onMap=false;level(i);scrollTo(0,0)}
+function build(){const total=LV.reduce((a,_,i)=>a+(stv[i]||0),0),all=LV.every((_,i)=>stv[i]),cur=all?-1:(stv[unl]?lv:unl);
+const road=document.createElement('div');road.className='road';
+road.innerHTML=DECO.map(([x,y,k])=>`<svg class="deco ${k}" viewBox="0 0 100 120" style="left:${x}%;top:${y}px" aria-hidden="true">${ART[k]}</svg>`).join('');
+LV.forEach((_,i)=>{const b=document.createElement('button'),k=stv[i]||0,locked=i>unl,done=!locked&&i!==cur&&(k>0||i<unl);
+b.type='button';b.className='node'+(done?' done':'')+(i===cur?' cur':'');b.disabled=locked;b.style.left=X_[i]+'%';b.style.top=(1040-i*112)+'px';
+b.setAttribute('aria-label',`Level ${i+1}`+(locked?tr([', yopiq',', locked',', закрыт']):`, ${k}/3`));
+let pawn='';if(i===cur){const c=[].concat(C[col[0]][0])[0],s=C[col[0]][1];pawn=`<span class="pawn">${av(hero[0])}<svg class="disc" viewBox="0 0 56 34" aria-hidden="true"><ellipse cx="28" cy="22" rx="24" ry="11" fill="${s}"/><ellipse cx="28" cy="15" rx="24" ry="11" fill="${c}" stroke="${s}" stroke-width="2"/><ellipse cx="28" cy="15" rx="14" ry="6" fill="none" stroke="${s}" stroke-width="2"/></svg></span>`}
+b.innerHTML=`<span class="tile"><span class="mark">${i===cur?'':done?'✓':i+1}</span></span>${pawn}<span class="stars">${k?'★'.repeat(k)+'☆'.repeat(3-k):''}</span>`;
+b.onclick=()=>open_(i);road.append(b)});
+const foot=document.createElement('div');foot.className='foot';
+foot.innerHTML=`<div class="info"><span></span><span>★ ${total} / 30</span></div><div class="bar"><i style="width:${total/.3}%"></i></div><div class="acts"><button type="button" class="res">${ic('cup')}</button><button type="button" class="main"></button></div>`;
+foot.querySelector('.info span').textContent=tr(['Kurs','Course','Курс']);
+const res_=foot.querySelector('.res'),go_=foot.querySelector('.main');go_.innerHTML=`<span class="pl">${ic('play')}</span><span></span>`;go_.lastChild.textContent=`Level ${(cur<0?lv:cur)+1} · `+tr(['Boshlash','Start','Начать']);go_.onclick=()=>open_(cur<0?lv:cur);
+res_.setAttribute('aria-label',tr(['Kurs natijasi','Course result','Итог курса']));res_.onclick=()=>result();
+const sc_=document.createElement('div');sc_.className='scroll';sc_.append(road);const keep=map.querySelector('.scroll')?.scrollTop;
+map.replaceChildren(sc_,foot);if(keep)sc_.scrollTop=keep}
+const ledge0=ledges;ledges=()=>ledge0().filter(([e])=>!e.classList.contains('node'));
+const goMap=go;go=m=>{onMap=m==='level';scroll=onMap;goMap(m);if(onMap){clearTimeout(htimer);hstart=0}};
+const backMap=hb.onclick;hb.onclick=e=>{if(mode==='level'&&!onMap)return go('level');backMap.call(hb,e)};
+const uiMap=ui;ui=()=>{game_.classList.toggle('onmap',mode==='level'&&onMap);/* show the board before it is drawn */uiMap();const lvl=mode==='level',show=lvl&&onMap;game_.classList.toggle('onmap',show);map.hidden=!show;
+if(lvl){$('pager').hidden=true;$('s').textContent=show?'':`Level ${lv+1} / 10`}
+if(show){build();if(scroll){scroll=false;requestAnimationFrame(()=>map.querySelector('.cur')?.scrollIntoView({block:'center'}))}}};
+ui();
+})();
+</script>
+<script>
+/* the computer must not wall in the opponent's piece inside the corner it wants to fill */
+const canLeave=(b,at,p)=>{const home=goal(p),seen=new Set([at]),q=[[at,b]];while(q.length){const[s0,now]=q.shift();for(const k of targets(now,s0).keys()){if(!home.includes(k))return true;if(seen.has(k))continue;seen.add(k);const next=now.slice();next[k]=next[s0];next[s0]=-1;q.push([k,next])}}return false};
+const walled=(b,p)=>goal(p).filter(i=>b[i]===1-p&&!canLeave(b,i,p)).length;
+const think0=think;think=(p,d)=>{const m=think0(p,d),now=walled(B,p);if(!m||(!now&&!walled(m.b,p)))return m;
+const all=[...children(B,p)].map(([b,path])=>({b,path,w:walled(b,p),v:score(b,p)+(past.has(b.join())?30:0)})).sort((a,c)=>a.w-c.w||a.v-c.v);
+if(!all.length||!now||all[0].w<now)return all[0]||m;
+/* one move is not enough: take the first of two that opens the way */
+for(const a of all)for(const[c]of children(a.b,p))if(walled(c,p)<now)return a;
+return m};
+/* history review is view-only until board analysis is switched on */
+let shownPos=null;const reviewLock=review;review=e=>{reviewLock(e);shownPos={B:B.slice(),last:last.slice(),marks:marks.slice(),arrow:arrow&&arrow.slice(),akey}};
+const lockClick=cv.onclick;cv.onclick=e=>{if(mode==='edit'&&rev&&!toolsOn)return;lockClick(e)};
+const flip_=antools.onclick;antools.onclick=e=>{const closing=toolsOn;flip_.call(antools,e);if(closing&&shownPos){({akey}=shownPos);B=shownPos.B.slice();last=shownPos.last.slice();marks=shownPos.marks.slice();arrow=shownPos.arrow&&shownPos.arrow.slice();sel=pickd=null;ui();$('s').textContent=t('cmp')}};
+</script>
+<style>
+#map .deco{width:96px;height:115px;opacity:1;fill:none;color:inherit}#map .deco.rock,#map .deco.bush{width:76px;height:91px}
+#map .scroll{background:radial-gradient(circle at 20% 30%,#ffffff55 0 2px,transparent 3px) 0 0/46px 52px,repeating-conic-gradient(from 45deg,#0f766e12 0 25%,transparent 0 50%) 0 0/120px 120px,color-mix(in srgb,#5fae72 22%,var(--bg))}
+#map .acts .main{display:flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:18px;font-size:19px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 80%,#fff),var(--accent) 55%);box-shadow:inset 0 2px 0 #ffffff55,0 6px 0 color-mix(in srgb,var(--accent) 55%,#000),0 10px 16px #0003;margin-bottom:6px}
+#map .acts .main:active{transform:translateY(4px);box-shadow:inset 0 2px 0 #ffffff55,0 2px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+#map .acts .pl{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--on)}#map .acts .pl .ic{width:16px;height:16px;fill:var(--accent);color:var(--accent)}
+#map .acts .res{border-radius:18px;border-bottom-width:6px}
+#dots{display:flex;gap:6px;margin:4px 0 8px}#dots[hidden]{display:none}
+#dots i,#dots i.on{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;margin:0;padding:8px 2px 6px;opacity:1;font:700 13px var(--body);font-style:normal;background:var(--panel);border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;color:var(--ink)}
+#dots i::before{content:attr(data-n);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);font-weight:900}
+#dots i.on::before{content:"✓";background:var(--accent);color:var(--on)}
+#dots i.cur{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel))}#dots i.cur:not(.on)::before{background:var(--accent);color:var(--on)}
+</style><script>
+const uiSteps=ui;ui=()=>{uiSteps();if(mode==='lesson')[...$('dots').children].forEach((d,i)=>{d.dataset.n=i+1;d.textContent=t('n'+(i+1))})};
+ui();
+</script>
 </body></html>
+ 
